@@ -1,0 +1,105 @@
+:root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --x-color: #ef4444;
+    --o-color: #3b82f6;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.game-container {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    text-align: center;
+    width: 380px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.score-box {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    font-weight: bold;
+}
+
+.score-box.X { color: var(--x-color); }
+.score-box.O { color: var(--o-color); }
+
+.status-message {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.cell {
+    aspect-ratio: 1/1;
+    background: #f1f5f9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cell:hover { background: #e2e8f0; }
+
+/* Task 4: Animated Zoom-in for X and O */
+.cell span {
+    animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Task 2: Win Highlight */
+.cell.winner {
+    background: #dcfce7;
+    color: #166534;
+    animation: pulse 0.8s infinite alternate;
+}
+
+@keyframes pulse {
+    to { transform: scale(1.05); }
+}
+
+.reset-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.reset-btn:hover { background: #000; }
